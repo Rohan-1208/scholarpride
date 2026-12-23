@@ -399,7 +399,7 @@ export default function AdmissionsPage() {
                 <Calendar className="mt-0.5 h-10 w-10 text-primary" />
                 <div>
                   <h3 className="font-medium">Application Submission</h3>
-                  <p className="text-muted-foreground">November 15, 2023 - January 31, 2024</p>
+                  <p className="text-muted-foreground">November 15, 2026 - January 31, 2027</p>
                 </div>
               </CardContent>
             </Card>
@@ -409,7 +409,7 @@ export default function AdmissionsPage() {
                 <Calendar className="mt-0.5 h-10 w-10 text-primary" />
                 <div>
                   <h3 className="font-medium">Entrance Assessment</h3>
-                  <p className="text-muted-foreground">February 10-15, 2024</p>
+                  <p className="text-muted-foreground">February 10-15, 2027</p>
                 </div>
               </CardContent>
             </Card>
@@ -419,7 +419,7 @@ export default function AdmissionsPage() {
                 <Calendar className="mt-0.5 h-10 w-10 text-primary" />
                 <div>
                   <h3 className="font-medium">Results Declaration</h3>
-                  <p className="text-muted-foreground">February 25, 2024</p>
+                  <p className="text-muted-foreground">February 25, 2027</p>
                 </div>
               </CardContent>
             </Card>
@@ -429,7 +429,7 @@ export default function AdmissionsPage() {
                 <Calendar className="mt-0.5 h-10 w-10 text-primary" />
                 <div>
                   <h3 className="font-medium">Fee Payment Deadline</h3>
-                  <p className="text-muted-foreground">March 15, 2024</p>
+                  <p className="text-muted-foreground">March 15, 2027</p>
                 </div>
               </CardContent>
             </Card>
