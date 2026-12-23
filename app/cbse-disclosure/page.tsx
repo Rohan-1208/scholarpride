@@ -64,7 +64,14 @@ export default function CBSEDisclosurePage() {
             </tr>
           </thead>
           <tbody className="text-muted-foreground">
-            <DisclosureDoc title="Affiliation Extension Certificate" file="/document/Affiliation_extension.pdf" />
+            <DisclosureDoc
+              title="Affiliation Extension Letter (01/04/2027 to 31/03/2032)"
+              file="/document/Affiliation_extension_2027_2032.pdf"
+            />
+            <DisclosureDoc
+              title="Affiliation Extension Letter (01/04/2022 to 31/03/2027)"
+              file="/document/Affiliation_extension.pdf"
+            />
             <DisclosureDoc title="Recognition Certificate" file="/document/Recognition_certificate.pdf" />
             <DisclosureDoc title="Safety Certificate" file="/document/safety_certificate.pdf" />
             <DisclosureDoc title="Fire Safety Certificate" file="/document/fire_certificate.pdf" />

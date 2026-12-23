@@ -1,7 +1,8 @@
 "use client"
 
-import { useState, useRef } from "react"
+import { useState } from "react"
 import Image from "next/image"
+import DeferredVideo from "@/components/deferred-video"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
 
@@ -47,19 +48,6 @@ const galleryData = {
 
 export default function GalleryPage() {
   const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null)
-  const [isPlaying, setIsPlaying] = useState(false)
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const [isMorningPrayerPlaying, setIsMorningPrayerPlaying] = useState(false)
-  const morningPrayerRef = useRef<HTMLVideoElement>(null)
-
-  const handlePlay = () => {
-    setIsPlaying(true)
-    videoRef.current?.play()
-  }
-  const handleMorningPrayerPlay = () => {
-    setIsMorningPrayerPlaying(true)
-    morningPrayerRef.current?.play()
-  }
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -116,112 +104,22 @@ export default function GalleryPage() {
       <section className="mt-16">
         <h2 className="mb-8 text-center text-2xl font-semibold text-primary">School Videos</h2>
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          <div className="overflow-hidden rounded-lg">
-            <div className="relative aspect-video w-full">
-              <video
-                ref={morningPrayerRef}
-                src="/images/morning_prayer.mp4"
-                className="object-cover w-full h-full"
-                controls={isMorningPrayerPlaying}
-                onPause={() => setIsMorningPrayerPlaying(false)}
-                onEnded={() => setIsMorningPrayerPlaying(false)}
-                aria-label="Morning Prayer"
-              />
-              {!isMorningPrayerPlaying && (
-                <button
-                  className="absolute inset-0 flex items-center justify-center bg-black/30 transition hover:bg-black/50"
-                  onClick={handleMorningPrayerPlay}
-                  aria-label="Play video"
-                  type="button"
-                >
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/90 text-white shadow-lg">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="40"
-                      height="40"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                    </svg>
-                  </div>
-                </button>
-              )}
-            </div>
-            <h3 className="mt-2 text-center font-medium">Morning Prayer</h3>
-          </div>
-
-          <div className="overflow-hidden rounded-lg">
-            <div className="relative aspect-video w-full">
-              <video
-                ref={videoRef}
-                src="/images/sports_day.mp4"
-                className="object-cover w-full h-full"
-                controls={isPlaying}
-                onPause={() => setIsPlaying(false)}
-                onEnded={() => setIsPlaying(false)}
-              />
-              {!isPlaying && (
-                <button
-                  className="absolute inset-0 flex items-center justify-center bg-black/30 transition hover:bg-black/50"
-                  onClick={handlePlay}
-                  aria-label="Play video"
-                  type="button"
-                >
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/90 text-white shadow-lg">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="40"
-                      height="40"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                    </svg>
-                  </div>
-                </button>
-              )}
-            </div>
-            <h3 className="mt-2 text-center font-medium">Sports Day Highlights</h3>
-          </div>
-
-          <div className="overflow-hidden rounded-lg">
-            <div className="relative aspect-video w-full">
-              <Image
-                src="/placeholder.svg?height=400&width=600"
-                alt="School Tour Video"
-                fill
-                className="object-cover"
-              />
-              <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/90 text-white">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="ml-1"
-                  >
-                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                  </svg>
-                </div>
-              </div>
-            </div>
-            <h3 className="mt-2 text-center font-medium">Virtual School Tour</h3>
-          </div>
+          <DeferredVideo
+            title="Virtual School Tour"
+            src="/videos/school_tour.mp4"
+            poster="/videos/posters/school_tour.jpg"
+            preload="auto"
+          />
+          <DeferredVideo
+            title="Morning Prayer"
+            src="/images/morning_prayer.mp4"
+            poster="/videos/posters/morning_prayer.jpg"
+          />
+          <DeferredVideo
+            title="Sports Day Highlights"
+            src="/images/sports_day.mp4"
+            poster="/videos/posters/sports_day.jpg"
+          />
         </div>
       </section>
     </div>
