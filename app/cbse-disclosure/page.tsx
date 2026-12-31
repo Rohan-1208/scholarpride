@@ -102,7 +102,7 @@ export default function CBSEDisclosurePage() {
         <table className="min-w-full table-auto border border-gray-300">
           <tbody className="text-muted-foreground">
             <DisclosureRow label="Area of School Campus" value="2 Acres" />
-            <DisclosureRow label="Total Built Up Area" value="10514 sq. ft." />
+            <DisclosureRow label="Total Built Up Area" value="14,632 sq. ft." />
             <DisclosureRow label="Playground Area" value="Yes (12 Kanal)" />
             <DisclosureRow label="No. of Classrooms" value="24" />
             <DisclosureRow label="Headmaster/Office/Storeroom" value="Yes (2)" />
