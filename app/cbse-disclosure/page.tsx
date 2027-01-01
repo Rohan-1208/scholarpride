@@ -78,7 +78,7 @@ export default function CBSEDisclosurePage() {
             <DisclosureDoc title="Society Registration Certificate" file="/document/society_registration.pdf" />
             <DisclosureDoc title="No Objection Certificate (NOC)" file="/document/noc.pdf" />
             <DisclosureDoc
-              title="Water Safety and Sanitary Condition"
+              title="Water Safety and Sanitary Condition (valid up to 04/07/2026; renewal applied for)"
               file="/document/safe_drinking_and_sanitary_condition.pdf"
             />
             <DisclosureDoc title="Affidavit" file="/document/affidavit.pdf" />
