@@ -91,6 +91,7 @@ export default function CBSEDisclosurePage() {
               title="List of School Management Committee"
               file="/document/school_management_committee.pdf"
             />
+            <DisclosureDoc title="Fee Structure" file="/document/fee_structure.pdf" />
             <DisclosureDoc title="Annual Academic Calendar" file="/document/academic_calendar.pdf" />
           </tbody>
         </table>
